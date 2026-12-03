@@ -1,0 +1,179 @@
+% Supplementary mathematical proofs and exact certificates for the SCL manuscript.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{newtxtext,newtxmath,microtype,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Supplementary proofs for the backward sensing arc manuscript}}
+
+% These symbols follow the definitions in the main manuscript.
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{^{\mathsf T}}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\adj}{\operatorname{adj}}
+
+\begin{document}
+\begin{center}
+ {\LARGE\bfseries Supplementary proofs\par}
+ \medskip
+ {\large Gain thresholds and non-target sinks in directed bearing-only formation control\par}
+\end{center}
+
+\section{Directed edge derivative and return paths}
+Let $d=p_j-p_i$, $b=g_{ij}^*$ and $g=d/\norm d$. The edge term is $f(d)=-b+gg\T b$. At its target $g=b$,
+\[
+ Df(d)h=(Dg(d)h)(g\T b)+g(Dg(d)h)\T b
+        =\frac{P_b h}{\norm{d}},
+\]
+because $Dg(d)h=P_bh/\norm d$ is orthogonal to $b$. Thus only the tail row is affected by an arc. Its diagonal block receives $-M_{ij}$ and its neighbor block receives $M_{ij}=P_b/\norm{d}$. The arcs are ordered in the base graph, so $-A_\ell$ are the diagonal blocks of $J_0$. Their definiteness follows from the two independent bearing directions at each follower.
+
+For the arc $i\to j$ with inverse desired length $\rho$, let $b_0=e_i u$, $d_0=e_j u-e_i u$ for the unit desired normal $u$. Then $J_\gamma-J_0=\gamma\rho b_0d_0\T$. In the general characteristic identity,
+\[
+\det(zI-J_\gamma)
+=\det(zI-J_0)
+ \bigl(1-\gamma\rho d_0\T(zI-J_0)^{-1}b_0\bigr),
+\]
+the inverse exists throughout the closed right half-plane. At zero the term $\rho d_0\T(-J_0)^{-1}b_0$ is $H$ in the main manuscript. Take $B_\gamma=J_0-\gamma\rho b_0b_0\T$. The remaining off-diagonal update gives
+\[
+\det(zI-J_\gamma)=\det(zI-B_\gamma)(1-L_\gamma(z)),
+\qquad
+L_\gamma(z)=\gamma\rho u\T[(zI-B_\gamma)^{-1}]_{ji}u .
+\]
+At zero the ratio of the determinants of $-B_\gamma$ and $-J_0$ is
+$1+\gamma\rho u\T A_i^{-1}u$. In fact only the $i$th diagonal block changed, and the rank-one determinant lemma applies to it. This proves the stated formula for $1-L_\gamma(0)$.
+
+To expand $L_\gamma$, solve $(zI-B_\gamma)y=b_0$ in order. At an index $\ell$ its equation is
+\[
+y_\ell=(zI+\widehat A_\ell)^{-1}
+\left(\delta_{\ell i}u+\sum_{k<\ell}M_{\ell k}y_k\right).
+\]
+Initial blocks before $i$ vanish. Each term of $u\T y_j$ picks one directed dependence path from $i$ to $j$, and every such path appears once. In the plane the factors $M_{v_\ell v_{\ell-1}}=\rho_\ell u_\ell u_\ell\T$ split the matrix product into scalar local responses. Their signs are independent of a reversal of any chosen unit normal in the product. If no return path exists, $L_\gamma=0$ and the target stays Hurwitz for any gain.
+
+For a local factor with a zero at $-\zeta$, its normalized response at $x+w$ relative to $x$ is
+\[
+\frac{1+w/(x+\zeta)}
+     {[1+w/(x+\lambda_-)][1+w/(x+\lambda_+)]}.
+\]
+For $\operatorname{Re}w\ge0$, the function $|1+w/t|^2=1+2\operatorname{Re}w/t+|w|^2/t^2$ is decreasing in positive $t$ except at $w=0$. The first denominator therefore dominates the numerator and the second has modulus exceeding one when $w\ne0$. A constant numerator omits the first comparison. On the real axis the logarithmic derivative is
+$1/(x+\zeta)-1/(x+\lambda_-)-1/(x+\lambda_+)<0$, with the obvious deletion for a constant numerator. Summation over the positive paths gives the real-axis and shifted complex bounds used in the theorem. At the threshold, differentiating $1-L_\gamma(0)=(1-\gamma H)/(1+\gamma\rho u\T A_i^{-1}u)$ gives the derivative of the crossing eigenvalue as
+\[
+\left.\frac{d\lambda}{d\gamma}\right|_{\gamma=1/H}
+=\left.\frac{H}{(1+\gamma\rho u\T A_i^{-1}u)(-L_\gamma'(0))}\right|_{\gamma=1/H}>0 .
+\]
+
+\section{Five-agent transfer factors and the geometric crossing}
+The core ordered arcs are $(2,1),(3,1),(3,2),(4,1),(4,3),(5,4),(5,2)$. The single added arc is $(3,5)$. For the given family $q$, let $b_1=a-1$, $R=\sqrt{a^2+9}$, $\sigma=(1+a^2)^{-3/2}$, $\kappa=(1+b_1^2)^{-3/2}$ and $\tau=5^{-3/2}$. The unnormalized normals of edges 43, 54 and 52 can be chosen as $n_4=(1,-a)\T$, $n_5=(-1,b_1)\T$ and $n_{52}=(2,-1)\T$. The diagonal blocks with the new self term absorbed are
+\[
+\begin{aligned}
+\widehat A_3&=\operatorname{diag}(1/2,\gamma)+R^{-3}(3,a)\T(3,a),\\
+A_4&=\tfrac14 e_xe_x\T+\sigma n_4n_4\T,\\
+A_5&=\kappa n_5n_5\T+\tau n_{52}n_{52}\T .
+\end{aligned}
+\]
+With $D_k(z)=\det(zI+\widehat A_k)$, where $\widehat A_k=A_k$ for $k=4,5$, the characteristic polynomial is
+\[
+D_3(z)D_4(z)D_5(z)-\gamma\sigma\kappa\,N_3(z)N_4(z)N_5(z).
+\]
+In this expression $N_3=n_4\T\adj(zI+\widehat A_3)e_y$,
+$N_4=n_5\T\adj(zI+A_4)n_4$ and $N_5=e_y\T\adj(zI+A_5)n_5$.
+Substituting the matrices gives $N_3=-a(z+\zeta_3)$, $N_4=-(ab_1+1)(z+\zeta_4)$ and $N_5=b_1(z+\zeta_5)$, where
+\[
+\zeta_3=\tfrac12+12/R^3,\quad
+\zeta_4=\frac{ab_1}{4(ab_1+1)},\quad
+\zeta_5=\frac{2\tau(2b_1-1)}{b_1}.
+\]
+The affine expressions follow from $\adj(zI+A)=zI+\adj(A)$ in dimension two. The smallest eigenvalue of $\widehat A_3$ is bounded by $e_x\T\widehat A_3e_x=\frac12+9/R^3<\zeta_3$.
+For the next block,
+\[
+\det(A_4-\zeta_4 I)=\frac{\sigma a-\zeta_4}{4(ab_1+1)}<0
+\]
+since $\sigma a\le1/a^2\le1/9<3/14\le\zeta_4$. This places $\zeta_4$ between the two eigenvalues. At 5 the Rayleigh quotient in direction $(1,2)\T/\sqrt{5}$ is $\kappa(2b_1-1)^2/5$. The required strict comparison with $\zeta_5$ is equivalent to $\kappa(2b_1-1)b_1<10\tau$, which follows from
+\[
+\kappa(2b_1-1)b_1<(2b_1-1)/b_1^2\le3/4<2/\sqrt5 .
+\]
+These establish the full gain criterion for every $a\ge3$.
+
+The shifts for zero velocities at 4 and 5 are $(0,w)$ and $(\eta w/2,\eta w)$, with $w=t-s/a$ and $\eta=2(a-1)/(2a-3)$ for an input $\delta p_3=(s,t)\T$. To see this directly, the shift at 4 is vertical by the 41 constraint. Its relative shift to 3 is parallel to $(-a,-1)$, giving $w$. The shift at 5 is along $(1,2)$ by the 52 constraint. Its relative shift to 4 is parallel to $(a-1,1)$, giving $\eta$. The same finite shifts make the corresponding four nonlinear edge terms identically zero as long as the displacements remain defined. Eliminating the linear 4 and 5 equations at zero yields the Schur block in the paper. Its zero-gain determinant is $a^2/(2R^3)$. The gain coefficient is
+\[
+-\big[(\tfrac12+9/R^3)(\eta-1)+(3a/R^3)(\eta/a)\big].
+\]
+The block determinant formula gives the stated ratio and so the threshold. At $a=3$, the unweighted determinant follows by multiplying the three zero-gain diagonal determinants $\sqrt2/24$, $9\sqrt{10}/400$ and $9/125$ by $1-1/\gamma_*(3)$.
+
+For the unit-weight critical geometry, put $h(a)=a^2(2a-3)-R^3-12a-6$. For $3\le a\le5$ the inequality $R^3>a^3$ gives $h(a)<-2a-6$. For $a\ge5$, $R\le a+9/(2a)$ implies $h'(a)\ge3a^2-6a-51/2>0$. At $a=69/10$ and $a=7$ the quantity $V=a^2(2a-3)-12a-6$ is positive and $V^2-(a^2+9)^3$ equals $-462669237/10^6$ and $6489$, respectively. Hence there is exactly one root, $a_c\in(6.9,7)$. The determinant $\det(-J_a(1))$ crosses from negative to positive with nonzero derivative because $\gamma_*'(a_c)>0$. The product of the negatives of all the other stable eigenvalues is positive, counting conjugate pairs together. The derivative of the simple eigenvalue at zero is therefore negative.
+
+\section{Reduction at a simple zero}
+For $F(0,\mu)=0$ and a simple zero with all other modes stable, write $x=sv+y$ with $\ell\T y=0$ and $\ell\T v=1$. The projection $P=I-v\ell\T$ makes $D_y(PF)$ invertible on its range. The implicit function theorem gives $y=y(s,\mu)$ with $y(0,\mu)=0$ and $y_s(0,0)=0$. If $G(s,\mu)=\ell\T F(sv+y(s,\mu),\mu)$, define
+\[
+g(s,\mu)=\int_0^1 G_s(ts,\mu)\,dt .
+\]
+Then $G=sg$. Using $\ell\T D_xF(0,0)=0$ and $y_s(0,0)=0$, differentiating gives $g_\mu(0,0)=\alpha$ and $g_s(0,0)=\beta$ with the coefficients defined in the article. The implicit function theorem yields $s_\dagger=-(\alpha/\beta)\mu+O(\mu^2)$. The implicit graph itself is $O(s^2+|\mu s|)$, giving the first-order branch in full coordinates.
+
+At each of its equilibria, write the Jacobian in the same splitting as $\bigl(\begin{smallmatrix}A&B\\C&D\end{smallmatrix}\bigr)$ with $A$ scalar. The local reduced derivative is $G_s=A-BD^{-1}C$. The simple eigenvalue near zero satisfies $\lambda=A+B(\lambda I-D)^{-1}C$. It is real by conjugation and uniqueness, and $B,C=O(|s|+|\mu|)$. Hence at either of the two equilibrium branches $\lambda=G_s+O(\mu^2)$. On the target $G_s=\alpha\mu+O(\mu^2)$, while on the other branch $G_s=s_\dagger g_s=-\alpha\mu+O(\mu^2)$. At $\mu=0$ a local one-dimensional center manifold has $\dot s=\beta s^2+O(s^3)$. If $\beta\ne0$, initial states with $\beta s>0$ on this manifold leave a fixed sufficiently small interval. This proves nonlinear instability at the critical point.
+
+\subsection{Projected curvature for the geometric family}
+Use the exact shifts above with $t=v$, $s=u$, and let $\varphi$ be the second residual of agent 3 after its first residual has been solved for $u=U(v,a)$. Write
+\[
+A_{11}=\tfrac12+9/R^3,\quad A_{12}=3a/R^3,\quad
+k=A_{12}/A_{11},\quad m=(A_{12}+\eta/a)/A_{11}.
+\]
+The first derivative of $u$ in $v$ is $-k$. The row $(-m,1)$ cancels the acceleration contribution along the $u$ direction in the second derivative of the reduced residual. At $a_c$ it is a left zero row of the Schur block. If the full Jacobian is $\bigl(\begin{smallmatrix}A&B\\C&D\end{smallmatrix}\bigr)$ with the first block at agent 3, this row extends to
+$((-m,1),-(-m,1)BD^{-1})$, a left zero row of the full matrix. The curve defined by the slaving relations and $U$ has a nonzero right zero tangent $z$. The normalizing pairing between that tangent and the extended row is nonzero by simplicity. Differentiating along the curve twice proves that the projected second derivative $\varphi_{vv}$ is proportional to the coefficient $\beta$ by a nonzero factor.
+
+For $d=Lb$ with unit $b$, put $\xi=b\T h$, $h_\perp=h-\xi b$. Direct differentiation of $d(d\T b)/\norm d^2-b$ gives
+\[
+D^2f(d)[h,h]=-2L^{-2}\big(\norm{h_\perp}^2b+\xi h_\perp\big).
+\]
+For the 31 and 32 residuals the input $h$ is $(k,-1)$. For the 35 residual it is $(X,Y)$, where $Y=\eta(1+k/a)-1$ and $X=k+(1+Y)/2$. On $[6.9,7]$ we have $R>15/2$, $R^2>56$, $0<k<1/10$, and $0<m<21/50$. Indeed $k<6a/R^3$, $m<k+2\eta/a$, and $\eta<11/10$. Since $Y>1/11$ and $X-mY>1/2$, the 35 contribution is $-2Y(X-mY)<-1/11$. The 32 contribution is $(mk+k^2)/2<13/500$.
+
+For 31 use $b=(a,-3)\T/R$ and $n=(3,a)\T/R$. The magnitudes of $n\T h$ and $b\T h$ are below $1$ and $1/2$, respectively. The left projections satisfy $|(-m,1)b|<41/50$ and $0<(-m,1)n<1$. The absolute projected 31 term is therefore less than $(2/56)(41/50+1/2)=33/700$. Consequently $\varphi_{vv}(0,a_c)<33/700+13/500-1/11<0$. With the negative eigenvalue derivative in the geometric parameter, the non-target branch is a sink for $a<a_c$ sufficiently close to $a_c$.
+
+The same formula at $a=3$ and $\gamma=\gamma_*(3)$ uses $m=(A_{12}+\gamma\eta/a)/A_{11}$ and multiplies the 35 term by $\gamma$. The rational interval replay gives $\varphi_{vv}(0,3)\in(-33/1000,-31/1000)$. Together with the positive gain derivative it proves nonlinear instability at this critical weight and an attractive non-target branch for weights just above it.
+
+\section{Collision-free attraction and the null-basin argument}
+Let $\Omega_E=\{p:p_i\ne p_j\text{ for }(i,j)\in E\}$. Maximal classical solutions of the smooth field there have open time-$t$ domains $D_t$. The flow is a diffeomorphism $D_t\to D_{-t}$ whose inverse is the time-$(-t)$ flow by uniqueness. Its restrictions to the invariant leaves of $(c,r)$ have the same properties.
+
+On each leaf let $\theta$ be the angle from the target leader-to-first-follower direction to the present direction. Orthogonality of the first-follower velocity preserves $r$, and the tangential component is $\dot\theta=-\sin\theta/r$. The leaf equilibrium block matrix therefore has diagonal blocks $-1/r$ and the scaled fixed-anchor block. If a fixed-anchor equilibrium has a Hurwitz Jacobian and all agents are pairwise distinct, its full leaf neighborhood can be chosen relatively compact inside the pairwise distinct region. Exponential stability yields an open subset whose orbits never leave and converge. Compact containment ensures forward completeness. For $\sigma=r/r_q$, the transformation $p_i\mapsto c+\sigma(p_i-q_1)$ takes such a leaf neighborhood to the corresponding neighborhood for $(c,r)$, with time rescaled by $\sigma$. Its inverse is smooth in the leaf and anchor coordinates. The open leaf neighborhood times a neighborhood of anchor parameters is thus open in the ambient space. Appending ordered followers with two nonparallel desired bearings preserves the required sink by sequential application of the implicit function theorem, since each additional block is negative definite at the bifurcation and remains Hurwitz nearby.
+
+On a forward-complete trajectory, if the prescribed bearings are achieved in the limit then $p_1=c$ and $p_2=c-rg_{21}$ converge to the corresponding components of $Q(c,r)$. For each following vertex, choose two earlier LFF neighbors $N_i$ and use the exact equality
+\[
+\left(\sum_{j\in N_i}P_{g_{ij}}\right)p_i
+=\sum_{j\in N_i}P_{g_{ij}}p_j .
+\]
+The coefficient matrix tends to a positive definite matrix. Induction yields convergence to $Q_i(c,r)$, the solution of the limiting system. Conversely, convergence to $Q(c,r)\in\Omega_E$ implies convergence of the bearings by continuity. In particular any distinct equilibrium with aligned anchors has different bearings.
+
+With an unstable mode at the target, spectral mapping for the derivative of the time-one map gives an eigenvalue of modulus greater than one on every leaf. The local center-stable manifold theorem \cite[Theorem III.7]{shub} provides a positive-codimension $C^1$ disk containing the forward iterates that remain in a small neighborhood. Any orbit converging to the target lies in that neighborhood from some integer time onward. Its initial condition belongs to the countable union of inverse positive-integer-time images of the disk on the open time domains. The inverse maps are locally Lipschitz in charts, so each pullback of the null disk is null. This proves nullity in each leaf.
+
+The full basin is Borel. Its completeness requirement is $\bigcap_{n\ge1}D_n$. For an initial state in that intersection, convergence to the continuous target map $Q$ is equivalent to imposing, for each integer $m\ge1$, the bound $\norm{\Phi_t(p)-Q(p)}\le1/m$ for all rational $t$ beyond some integer $N$. Each such time test is relatively closed in $D_t$. Time continuity extends the bound to real times. Polar charts for $p_2-p_1$ yield ambient measure with density $r$ in $(c,r,\theta,p_3,\ldots,p_n)$, and $r>0$ in $\Omega_E$. Fubini therefore upgrades the leaf result to ambient nullity. The separate sink construction is what yields positive-measure failures within the hypothesis that no two agents collide along the whole trajectory.
+
+\newpage
+\section{Independent rational certificate at unit gain}
+For $a=34/5$, the two-dimensional agent-3 residual after eliminating 4 and 5 is the sum of the edge terms for the displacements
+\[
+(a-u,-3-v),\qquad (-u,-2-v),\qquad (1-u+\eta w/2,-v+\eta w).
+\]
+Use a sup-norm box of radius $10^{-8}$ about $x_0=(-0.004773999542,0.048049857181)\T$ and the rational matrix
+\[
+B=\frac{1}{1000}\begin{pmatrix}-26086&60589\\233111&-585504\end{pmatrix}.
+\]
+With $F$ denoting this two-coordinate residual, the reproduced bounds are $\norm{BF(x_0)}_\infty<10^{-10}$ and $\sup_X\norm{I-BDF}_\infty<1/10$. The bound on the derivative of $x-BF(x)$ and the residual at the center make it a contracting self-map of the box. The matrix $B$ is invertible, so its fixed point is a zero of $F$. The box excludes the target and every squared pair distance there exceeds $1/4$.
+
+For the full fixed-anchor Jacobian $K$ evaluated at this zero, compute each edge derivative as $\alpha I+d(b-2\alpha d)\T/\norm d^2$, with $\alpha=d\T b/\norm d^2$. Interval arithmetic gives the following signs uniformly over the box.
+\begin{center}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+$z$&$-1.20$&$-0.80$&$-0.54$&$-0.40$&$-0.23$&$-0.10$&$0$\\
+\midrule
+$\operatorname{sign}\det(zI-K)$&$+$&$-$&$+$&$-$&$+$&$-$&$+$\\
+\bottomrule
+\end{tabular}
+\end{center}
+This guarantees six distinct roots in six open negative intervals. Since the polynomial has degree six, these are the full spectrum, so $K$ is Hurwitz. The angular and ambient lifts above apply. Reflection through the leader negates all bearings, leaves each $P_g$ unchanged, and therefore maps equilibria to equilibria. The non-target equilibrium has the desired $g_{21}$, so its bearings are distinct from both the target and its negative. The four resulting bearing vectors establish the stated lower bound on the number of equilibria.
+
+\section{Verification boundaries}
+The Lean certificate proves the characteristic identity for a rank-one matrix update and the existence of a positive real characteristic root when the static feedback inequality holds. It proves the two-dimensional Schur determinant formula and its supercritical sign, including the exact threshold formula at $a=3$. It also proves that the residual and derivative bounds on the complete closed ball imply a distinct zero via the mean value and contraction theorems. The rational arithmetic that establishes those bounds is executed separately in Python. The path estimates, branch, eigenvalue-sign probes and flow arguments have conventional proofs in this supplement.
+
+\begin{thebibliography}{9}
+\bibitem{shub} M. Shub, \emph{Global Stability of Dynamical Systems}, Springer, 1987.
+\href{https://doi.org/10.1007/978-1-4757-1947-5}{DOI}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,248 @@
+% SCL manuscript using Elsevier's two-column elsarticle model.
+\documentclass[final,5p,times]{elsarticle}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage{balance}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\journal{Systems \& Control Letters}
+\emergencystretch=1em
+
+% Theorem numbering is shared across propositions and corollaries.
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\T}{^{\mathsf T}}
+
+\begin{document}
+\begin{frontmatter}
+\title{Gain thresholds and non-target sinks in directed bearing-only formation control}
+\begin{abstract}
+We study the effect of a single backward sensing arc on directed leader--first-follower bearing-only feedback. A scalar return-path criterion gives an exact gain threshold when each path satisfies a pole-zero comparison. For a planar five-agent family, the threshold is explicit and the positive real eigenvalue above it is strictly dominant. At unit gain, a geometric variation exchanges stability between the desired realization and a non-target equilibrium. Every graph obtained by appending ordered followers to this five-agent core has an open set of target geometries with an open set of forward-complete, collision-free failures. The desired-bearing basin is Lebesgue null when the target has an eigenvalue with positive real part. Five agents are necessary for local linear instability under the prescribed unweighted feedback and anchoring roles.
+\end{abstract}
+\begin{keyword}
+Bearing-only control \sep Directed sensing \sep Leader--first follower \sep Gain threshold \sep Transcritical bifurcation
+\end{keyword}
+\end{frontmatter}
+
+\section{Introduction}
+Bearing-only feedback aims to realize a prescribed shape from relative directions. Static bearing rigidity and time-varying excitation provide distinct mechanisms for formation control \cite{Su26}. For static formations, Zhao and Zelazo established almost-global stabilization under undirected sensing \cite{Zhao16}. Trinh et al.\ proved a directed counterpart for leader--first-follower (LFF) graphs, whose ordered dependence gives a cascade \cite{Trinh19}. Later developments use modified feedback for finite-time acyclic maneuvers \cite{Trinh22}, prescribed convergence times \cite{Li22}, disturbance rejection \cite{Nguyen24}, and periodic switching \cite{Cheng26}.
+
+For the fixed projection feedback, Shi and Zelazo established convergence when extra sensing arcs preserve the order \cite[Theorem~2]{Shi26}. Section~IV-C of that article gives a successful unordered simulation. Their conference abstract proposed a broader sufficient graph condition based on the presence of an LFF subgraph \cite{Shi24abstract}. Shi's thesis specifies a disordered LFF graph, the unit-weight law, and the almost-global conjecture, with a collision-free trajectory assumption \cite[Assumption~2, Definition~13, and Conjecture~1]{Shi24thesis}. We show how a backward arc can invalidate the conjectured sufficiency. The analysis gives a gain criterion, a nonlinear mechanism producing an attractive incorrect shape, and a graph extension result.
+
+\section{Feedback and anchored targets}
+Let $G=(V,E)$ be a planar sensing graph. An arc $(i,j)$ means that agent $i$ senses agent $j$. For a pairwise distinct target $q$, set $g_{ij}^*=(q_j-q_i)/\norm{q_j-q_i}$ and let $P_g=I-gg\T$ for a unit vector. The dynamics are
+\begin{equation}
+ \dot p_i=-\sum_{(i,j)\in E}w_{ij}P_{g_{ij}}g_{ij}^*,\qquad
+ g_{ij}=\frac{p_j-p_i}{\norm{p_j-p_i}}.
+ \label{eq:law}
+\end{equation}
+All weights are one unless a nonnegative gain $\gamma$ is specified for the added arc. The unit-weight law is the outgoing agentwise form of thesis Eqs.~(12)--(13) and of the journal specialization described in Section~II-B, with the sign also specified in its Eq.~(10) \cite{Shi24thesis,Shi26}.
+
+The leader has no outgoing arc. The first follower senses only the leader. Every other vertex in the ordered base graph senses earlier vertices, with at least two nonparallel desired bearings to those vertices. Selecting such a pair at each step gives a spanning LFF subgraph. The constraints on that subgraph imply infinitesimal bearing rigidity. Indeed, subtract translation and scale from a bearing-preserving variation to set its first two components to zero. The two independent bearing directions at each following vertex then force its component to vanish. We retain both sensing roles upon augmentation.
+
+Write $c=p_1(0)$, $r=\norm{p_2(0)-p_1(0)}$ and $r_q=\norm{q_2-q_1}$. The fixed leader and orthogonality in \eqref{eq:law} make $(c,r)$ constant. The compatible target is
+\[
+ Q_i(c,r)=c+(r/r_q)(q_i-q_1).
+\]
+The state with fixed $(c,r)$ has $2n-3$ coordinates. Near the target, an orientation coordinate for the first follower satisfies $\dot\theta=-\sin\theta/r$. Thus the leaf Jacobian at an aligned equilibrium has an angular block $-1/r$ and a follower block obtained with the two anchor positions held fixed. Translation and positive scale carry configurations between leaves. The latter scales time by the same positive factor.
+
+\section{The gain of one backward arc}
+At the target, an arc contributes
+\[
+ M_{\ell k}(\delta p_k-\delta p_\ell),\qquad
+ M_{\ell k}=\frac{P_{g^*_{\ell k}}}{\norm{q_k-q_\ell}} .
+\]
+This follows by differentiating the unit bearing and using its orthogonality to its first variation. For the ordered base, the fixed-anchor Jacobian $J_0$ is block lower triangular with diagonal $-A_\ell$, where $A_\ell=\sum_k M_{\ell k}\succ0$.
+
+Add the sensing arc $i\to j$ with $3\le i<j$, unit normal $u$, and inverse target length $\rho$. Let $b=e_i u$ and $d=e_j u-e_i u$, using $e_\ell u$ for injection into block $\ell$. Set
+\begin{equation}
+ J_\gamma=J_0+\gamma\rho bd\T,\qquad
+ H=\rho d\T(-J_0)^{-1}b .
+ \label{eq:static}
+\end{equation}
+The scalar $H$ can be computed by triangular forward substitution. In the dependence direction an arc leads from the sensed agent to the sensing agent.
+
+\begin{theorem}[Return-path criterion]\label{thm:margin}
+If $\gamma H>1$, then $J_\gamma$ has a positive real eigenvalue. For an exact classification at $\gamma>0$, put $\widehat A_\ell=A_\ell+\delta_{\ell i}\gamma\rho uu\T$. For each dependence path $i=v_0,\ldots,v_m=j$, let $u_k$ be the unit normal of $v_k\to v_{k-1}$ and put $u_0=u_{m+1}=u$. Consider the factors
+\begin{equation}
+ G_k(z)=u_{k+1}\T(zI+\widehat A_{v_k})^{-1}u_k .
+ \label{eq:G}
+\end{equation}
+Ignore paths with an identically zero factor. Suppose each remaining path has a positive product at zero and each factor has a nonzero constant numerator or a numerator $K(z+\zeta)$ with $\zeta\ge\lambda_{\min}(\widehat A_{v_k})$. Then $\gamma H<1$ gives a Hurwitz matrix, equality gives a simple zero and only stable remaining eigenvalues, and $\gamma H>1$ gives a simple positive real eigenvalue strictly dominant in real part.
+\end{theorem}
+
+\begin{proof}
+The determinant lemma gives $\det(-J_\gamma)=\det(-J_0)(1-\gamma H)$. If it is negative, the real monic characteristic polynomial has a positive real root.
+
+For the second assertion absorb the new self term into $B_\gamma=J_0-\gamma\rho bb\T$. It is Hurwitz. The determinant lemma gives, for $\operatorname{Re}z\ge0$,
+\begin{align}
+ \det(zI-J_\gamma)&=\det(zI-B_\gamma)(1-L_\gamma(z)),\notag\\
+ L_\gamma(z)&=\gamma\rho\,u\T[(zI-B_\gamma)^{-1}]_{ji}u.
+ \label{eq:return}
+\end{align}
+Forward substitution expands $L_\gamma$ over the specified paths, with each product in \eqref{eq:G} multiplied by positive inverse edge lengths and $\gamma\rho$. The planar local denominator is $(z+\lambda_-)(z+\lambda_+)$ for positive local eigenvalues. For real $x\ge0$, $\operatorname{Re}w\ge0$ and $w\ne0$, $\zeta\ge\lambda_-$ gives
+\[
+ \frac{|1+w/(x+\zeta)|}{|1+w/(x+\lambda_-)|}\le1,\qquad
+ |1+w/(x+\lambda_+)|>1 .
+\]
+Thus $|G_k(x+w)|<|G_k(x)|$. For a constant numerator the second inequality suffices. On the real half-line the logarithmic derivative of $|G_k|$ is strictly negative. Each nonzero product is positive and decreases to zero. Hence so does $L_\gamma$, with $|L_\gamma(x+w)|<L_\gamma(x)$ when a nonzero path exists. At zero,
+\[
+ 1-L_\gamma(0)=
+ \frac{1-\gamma H}{1+\gamma\rho\,u\T A_i^{-1}u}.
+\]
+The assertions follow by solving $L_\gamma(z)=1$. Strict negativity of $L_\gamma'$ on the nonnegative real axis yields simplicity, and the shifted modulus bound gives strict dominance above threshold. If all paths vanish, $L_\gamma=0$ and the matrix is Hurwitz.
+\end{proof}
+
+\begin{figure}[t]
+ \centering
+ \begin{tikzpicture}[x=9mm,y=6mm,
+    node style/.style={circle,draw,inner sep=0pt,minimum size=4.4mm,font=\small},
+    sensing/.style={-{Stealth[length=1.7mm]},line width=.52pt},
+    new arc/.style={sensing,densely dashed,line width=.8pt}]
+  \node[node style](v1) at (1,-2) {1};
+  \node[node style](v2) at (-2,-1) {2};
+  \node[node style](v3) at (-2,1) {3};
+  \node[node style](v4) at (1,2) {4};
+  \node[node style](v5) at (-1,1) {5};
+  \draw[sensing] (v2)--(v1);
+  \draw[sensing] (v3)--(v1);
+  \draw[sensing] (v3)--(v2);
+  \draw[sensing] (v4)--(v1);
+  \draw[sensing] (v4) to[bend right=8] (v3);
+  \draw[sensing] (v5)--(v4);
+  \draw[sensing] (v5)--(v2);
+  \draw[new arc] (v3)--(v5);
+  \draw[sensing] (1.7,.62)--(2.35,.62) node[right,font=\footnotesize] {Base arcs};
+  \draw[new arc] (1.7,-.18)--(2.35,-.18) node[right,font=\footnotesize] {Added arc};
+ \end{tikzpicture}
+ \caption{Five-agent sensing graph at $a=3$. Arrows point from sensor to sensed agent.}
+ \label{fig:graph}
+\end{figure}
+
+\begin{theorem}[Five-agent threshold]\label{thm:five}
+Use the base arcs shown in Fig.~\ref{fig:graph}, add $(3,5)$ with weight $\gamma$, and take $a\ge3$ with
+\begin{equation}
+ \begin{aligned}
+ (q_1,q_2,q_3)&=((a-2,-2),(-2,-1),(-2,1)),\\
+ (q_4,q_5)&=((a-2,2),(-1,1)).
+ \end{aligned}
+ \label{eq:geometry}
+\end{equation}
+All target out-bearing pairs at each follower are nonparallel. The exact gain threshold is
+\begin{equation}
+ \gamma_*(a)=\frac{a^2(2a-3)}{(a^2+9)^{3/2}+12a+6}.
+ \label{eq:critical}
+\end{equation}
+Below it the target Jacobian is Hurwitz. At equality there is a simple zero and the remaining eigenvalues are stable. Above it there is a simple, strictly dominant positive real eigenvalue. With unit weight the Jacobian is unstable for $3\le a<a_c$ and Hurwitz for $a>a_c$, where $a_c\in(6.9,7)$ uniquely solves $\gamma_*(a_c)=1$.
+\end{theorem}
+
+\begin{proof}
+The solid arcs in Fig.~\ref{fig:graph} form the ordered base. The magnitudes of outgoing displacement determinants are $2a,3,2$ at 3, $4a$ at 4, and $2a-3$ at 5.
+
+Write $R=\sqrt{a^2+9}$ and $b_0=a-1$. The single path has three numerator zeros at $-\zeta_k$, with
+\[
+ \zeta_3=\tfrac12+12/R^3,\quad
+ \zeta_4=\frac{ab_0}{4(ab_0+1)},\quad
+ \zeta_5=\frac{2(2b_0-1)}{5^{3/2}b_0}.
+\]
+The leading signs are $-,-,+$. The smallest local pole magnitude at 3 is at most $1/2+9/R^3$. At 4 the characteristic determinant at $\zeta_4$ is
+\[
+ \det(A_4-\zeta_4 I)=
+ \frac{a/(1+a^2)^{3/2}-\zeta_4}{4(ab_0+1)}<0 .
+\]
+At 5 the Rayleigh quotient along $(1,2)\T/\sqrt5$ is $(2b_0-1)^2/[5(1+b_0^2)^{3/2}]<\zeta_5$. These comparisons verify Theorem~\ref{thm:margin} for every $\gamma>0$. The supplementary proofs give their algebra.
+
+For the determinant at zero, write $\delta p_3=(s,t)\T$ and eliminate the local zero-velocity equations at 4 and 5. They give
+\[
+ \begin{gathered}
+ \delta p_4=(0,w)\T,\qquad \delta p_5=(\eta w/2,\eta w)\T,\\
+ w=t-s/a,\qquad \eta=\frac{2(a-1)}{2a-3}.
+ \end{gathered}
+\]
+The Schur block at 3 is $-A_3+\gamma e_y(-\eta/a,\eta-1)$, with
+\[
+ A_3=\begin{pmatrix}1/2&0\\0&0\end{pmatrix}
+ +R^{-3}\begin{pmatrix}9&3a\\3a&a^2\end{pmatrix}.
+\]
+Its determinant is $a^2(1-\gamma/\gamma_*(a))/(2R^3)$, giving \eqref{eq:critical}. Let $h=a^2(2a-3)-R^3-12a-6$. Then $h<0$ on $[3,5]$, while $h'\ge3a^2-6a-51/2>0$ on $[5,\infty)$. Exact squaring at $6.9$ and $7$ brackets its unique zero.
+\end{proof}
+
+\section{A branch of non-target sinks}
+Use coordinates relative to the moving target on the slice with the two anchors aligned and fixed. Let $F(x,\mu)$ denote the follower vector field under a smooth variation of target geometry, with $F(0,\mu)=0$.
+
+\begin{theorem}[Exchange of stability]\label{thm:exchange}
+Suppose the target is pairwise distinct, $D_x F(0,0)$ has a simple zero eigenvalue, and its other eigenvalues have negative real parts. Choose right and left zero eigenvectors $v,\ell$ with $\ell\T v=1$. Define
+\begin{align*}
+ \alpha&=\ell\T\partial_\mu D_xF(0,0)v,\\
+ \beta&=\tfrac12\ell\T D_x^2F(0,0)[v,v].
+\end{align*}
+If $\alpha\beta\ne0$, there is a non-target branch
+$x_\dagger(\mu)=-(\alpha/\beta)\mu v+O(\mu^2)$.
+On the side $\alpha\mu>0$, the target is unstable and the non-target branch is a hyperbolic sink on the aligned slice. It generates an open set of full initial conditions with forward-complete, all-pairs collision-free trajectories that approach non-target bearings. On the side $\alpha\mu<0$ the local spectral roles reverse.
+\end{theorem}
+
+\begin{proof}
+Set $x=sv+y$ with $\ell\T y=0$. Solve $(I-v\ell\T)F=0$ for $y=y(s,\mu)$ by the implicit function theorem. Here $y(0,\mu)=0$ and $y_s(0,0)=0$. The remaining equation is $s\,g(s,\mu)=0$, where
+$g=\alpha\mu+\beta s+O((|s|+|\mu|)^2)$.
+Solving $g=0$ gives the branch. The derivative of the reduced equation is $\alpha\mu+O(\mu^2)$ on the target and $-\alpha\mu+O(\mu^2)$ on the non-target branch. It is the zero-frequency Schur complement of the stable block. The two off-diagonal blocks in this splitting vanish at the crossing, so the simple near-zero eigenvalue agrees with the Schur complement to first order. All remaining eigenvalues stay stable.
+
+The angular mode contributes $-1/r$. Take a neighborhood of the sink with compact closure inside the pairwise distinct region of its leaf. A smaller open neighborhood lies in its basin and is forward complete by containment. Invariance under translation and positive scaling extends the leaf neighborhood to an open set of full initial states. A non-target equilibrium differs in bearings because the anchored LFF constraints determine a unique realization. The detailed spectral and flow arguments are given in the supplementary proofs.
+\end{proof}
+
+\begin{corollary}[Unweighted failures on an open set of geometries]\label{cor:family}
+For $\gamma=1$ in Theorem~\ref{thm:five}, all $a$ in a nonempty interval immediately below $a_c$ have a non-target sink and an open set of all-pairs collision-free failures. Append any number of followers that sense only earlier vertices, keeping the core outgoing arcs fixed. If the extended target is pairwise distinct at $a_c$ and each added follower has two nonparallel target bearings there, the conclusion holds on the extended graph. For every such graph it persists on an open set of target coordinates.
+\end{corollary}
+
+\begin{proof}
+At $\mu=a-a_c=0$, Theorem~\ref{thm:five} gives the spectral hypothesis. The factor $1-1/\gamma_*(a)$ in the determinant crosses zero with positive derivative, since $h'(a_c)>0$. The remaining modes contribute a positive determinant factor to $\det(-J_a(1))$, so the eigenvalue derivative has $\alpha<0$.
+
+To check $\beta$, put $p_3=q_3+(u,v)\T$ and use the affine shifts $(0,w)$ and $(\eta w/2,\eta w)$ for 4 and 5, with $w=v-u/a$. The edge directions at those two vertices remain parallel to their desired values and their speeds vanish. The first component of the residual at 3 has negative partial derivative in $u$, so it eliminates $u$. Let $\varphi(v,a)$ be the second component after elimination. At $a_c$, $\varphi_{vv}(0,a_c)$ is a nonzero scalar multiple of $\beta$. The edge Hessian and rational estimates in the supplementary proofs yield
+\[
+ \varphi_{vv}(0,a_c)<33/700+13/500-1/11<0 .
+\]
+Thus Theorem~\ref{thm:exchange} applies. The stated interval lies on the side $\alpha\mu>0$. The nonzero quadratic term also makes the critical equilibrium nonlinearly unstable.
+
+The core is autonomous. At a new vertex, the derivative in its own state at the critical target is negative definite. Solve its equilibrium equation by the implicit function theorem, in order, along each core branch. The extended Jacobian is block lower triangular, and the new diagonal blocks stay Hurwitz nearby. Target coordinates for the added vertices can be chosen by avoiding finitely many lines and points in succession. The non-target equilibrium is hyperbolic on the anchored leaf, so the implicit function theorem and spectral continuity preserve the conclusion under small perturbations of all target positions. The all-pairs distinct condition is open.
+\end{proof}
+
+At $a=3$, the threshold is $\gamma_*(3)=9/(14+18\sqrt2)$. The target is also nonlinearly unstable at the critical gain, as proved in the supplement. The unit-weight determinant is
+\[
+ \det J_3(1)=-27\sqrt{10}/100000-3\sqrt5/40000.
+\]
+An independent interval certificate at $a=34/5$ gives a non-target sink at unit gain. It encloses an equilibrium via a contraction and places each of the six follower eigenvalues in a separate negative real interval. At this geometry the sink and its reflection, together with the target and its reflection, give at least four distinct equilibrium bearing vectors. These certificates are specified in the supplementary proofs.
+
+\section{Attraction and the minimum size}
+\begin{proposition}[Null basin]\label{prop:null}
+Under the anchored LFF assumptions of Section~2, a fixed-anchor target eigenvalue with positive real part implies that the forward-complete initial states converging to the prescribed bearings form a Lebesgue null subset of the ambient space. This applies to the supercritical gains in Theorem~\ref{thm:five}. Corollary~\ref{cor:family} gives failures under the stronger convention that all interagent separations stay nonzero for all forward times.
+\end{proposition}
+
+\begin{proof}
+Agent 2 converges in position if $g_{21}$ converges, because $p_2=c-rg_{21}$. For each LFF follower the identity $\sum_jP_{g_{ij}}p_i=\sum_jP_{g_{ij}}p_j$ on its two base arcs recursively gives position convergence. The limiting sum of projections is positive definite. Thus the bearing basin is the basin of $Q(c,r)$ among forward-complete solutions. The local center-stable disk of the time-one map has positive codimension on each fixed $(c,r)$ leaf. Every convergent trajectory enters its local neighborhood permanently, so the leaf basin lies in the countable union of inverse integer-time images of this disk. The partial time maps are smooth diffeomorphisms on their respective domains, so each such inverse image is null. Basin membership is Borel by a rational-time convergence test on the intersection of the forward-time domains. Fubini in the $(c,r,\theta,p_3,\ldots,p_n)$ charts gives ambient nullity. See the supplementary proofs for details.
+\end{proof}
+
+\begin{proposition}[Local minimality]\label{prop:min}
+For two to four planar agents under the unit-weight law with a spanning LFF subgraph, preserved leader and first-follower roles, and nonparallel target bearings for each LFF pair, the fixed-anchor target Jacobian is Hurwitz.
+\end{proposition}
+
+\begin{proof}
+For two agents there are no follower modes on the fixed-anchor slice. For three there is one negative definite diagonal block. For four, the only interaction between free blocks is between agents 3 and 4. Without two reciprocal arcs the blocks can be triangularized by ordering them. Their diagonal blocks are negative definite. With reciprocity the two coupling matrices coincide, $M_{34}=M_{43}=M$. Writing $C_i$ for the sum of projections divided by lengths to anchors, the negative Jacobian is symmetric with quadratic form
+\[
+ x_3\T C_3 x_3+x_4\T C_4 x_4+(x_3-x_4)\T M(x_3-x_4).
+\]
+It vanishes only at zero, since $C_3\succ0$ and $C_4+M\succ0$. The angular mode remains stable.
+\end{proof}
+
+\section{Reproducibility}
+The supplementary proofs give the algebra of the return factors, the bifurcation coefficients, the measure argument and the rational interval witness. Python replays exact symbolic and outward-rounded rational calculations. Lean checks the rank-one characteristic identity, its positive-root consequence, the family Schur determinant and its exact threshold specialization at $a=3$. It also checks the implication from certified residual and derivative bounds on the box to a distinct zero. The differentiability and rational enclosures that instantiate the Lean assumptions, the bifurcation and the flow proof are supplied separately.
+
+\section*{Generative AI disclosure}
+{\raggedright OpenAI Codex assisted with the proofs, manuscript, and verification code.\par}
+
+\balance
+\bibliographystyle{elsarticle-num}
+\bibliography{scl-references}
+\end{document}
