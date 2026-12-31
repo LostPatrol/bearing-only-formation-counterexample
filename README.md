@@ -5,6 +5,8 @@ A single backward sensing edge can destabilize a directed leader–first-followe
 - [Paper PDF](manuscript/scl/scl-paper.pdf) and [TeX source](manuscript/scl/scl-paper.tex)
 - [Supplement PDF](manuscript/scl/scl-proofs.pdf) and [TeX source](manuscript/scl/scl-proofs.tex)
 
+The manuscript and supplements are available to read and download. The code uses the MIT License. [License scope and prior permissions](LICENSE-SCOPE.md)
+
 ## Reproduce the checks
 
 Run from the repository root with Python 3.13 and assertions enabled. Use a fresh virtual environment.
